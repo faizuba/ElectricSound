@@ -50,8 +50,8 @@
 
   var CARS = [
     {
-      id: 'gt3', name: 'Porsche 911 GT3', tag: 'Flat-six · naturally aspirated', color: '#3a9bff',
-      line: '4.0 L flat-six · 9,000 rpm · 7-speed PDK',
+      id: 'gt3', name: 'Porsche 911 GT3', tag: '4.0 L flat-six', color: '#3a9bff',
+      line: '9,000 rpm · 7-speed dual clutch',
       specs: { Engine: '4.0 L flat-six', Exhaust: 'Lightweight stainless sport exhaust, twin centre tailpipes', Power: '502 hp', Redline: '9,000 rpm', Gearbox: '7-speed PDK dual-clutch' },
       drive: { idle: 950, redline: 9000, gears: [77, 132, 178, 221, 264, 304, 340], shift: 0.08, box: 'dct', acc: 9.5, pw: 261, revUp: 15000, revDown: 7500 },
       sound: ice(FLAT6, 9000, { pulseMs: 1.5, header: [0.8, 0.3], pipe: [5.5, 0.45], loopHz: 3400, muffle: [900, 7500], formants: [[420, 3, 0.9], [1100, 4, 0.8], [2600, 4, 0.5]], noise: 0.3, drive: 2.0, jitter: 0.05, intake: 0.5, intakeHz: 700, pops: 0.35 }),
@@ -60,9 +60,9 @@
         win: [[338, 193, 1], [445, 248], [530, 264], [618, 254], [700, 216, 1], [600, 196]], extra: WING_911 }
     },
     {
-      id: 'huracan', name: 'Lamborghini Huracán', tag: 'V10 · naturally aspirated', color: '#7ad52b',
-      line: '5.2 L V10 · 8,500 rpm · 7-speed dual-clutch',
-      specs: { Engine: '5.2 L V10, 90° even-fire', Aspiration: 'Naturally aspirated', Exhaust: 'Sport exhaust with active flaps, twin high-mounted tailpipes', Power: '631 hp', Redline: '8,500 rpm', Gearbox: '7-speed dual-clutch' },
+      id: 'huracan', name: 'Lamborghini Huracán', tag: 'V10', color: '#7ad52b',
+      line: '8,500 rpm · 7-speed dual-clutch',
+      specs: { Engine: '5.2 L V10, 90° even-fire', Exhaust: 'Sport exhaust with active flaps, twin high-mounted tailpipes', Power: '631 hp', Redline: '8,500 rpm', Gearbox: '7-speed dual-clutch' },
       drive: { idle: 1000, redline: 8500, gears: [85, 128, 172, 217, 262, 305, 345], shift: 0.08, box: 'dct', acc: 10.5, pw: 330, revUp: 15000, revDown: 8000 },
       sound: ice(V10, 8500, { pulseMs: 1.6, header: [0.85, 0.32], pipe: [5, 0.45], loopHz: 3400, muffle: [900, 8000], formants: [[480, 3, 0.9], [1250, 4, 0.9], [3000, 4, 0.5]], drive: 2.2, jitter: 0.05, intake: 0.4, intakeHz: 650, pops: 0.7 }),
       shape: { yb: 38, wheels: [215, 790], r: 76,
@@ -72,7 +72,7 @@
     {
       id: 'roadster', name: 'Tesla Roadster', tag: 'Electric · cold-gas thrusters', color: '#ff5a3c',
       line: 'Tri-motor electric · thrusters on hard launches',
-      specs: { Engine: 'Three electric motors (announced)', Aspiration: 'Battery electric, 200 kWh pack', Exhaust: 'None. Cold-gas thrusters fire on full throttle', Power: 'Over 1,000 hp (claimed)', Redline: '18,000 rpm motor speed', Gearbox: 'Single-speed' },
+      specs: { Engine: 'Three electric motors', Exhaust: 'None. Cold-gas thrusters fire on full throttle', Power: 'Over 1,000 hp (claimed)', Redline: '18,000 rpm motor speed', Gearbox: 'Single-speed' },
       drive: { idle: 0, redline: 18000, gears: [410], shift: 0, box: 'ev', acc: 13.5, pw: 500, revUp: 30000, revDown: 22000 },
       sound: ev(18000, { f0: 110, span: 2300, curve: 0.8, harm: [0.5, 0.3, 0.16, 0.14], sub: 0.2, buzz: 0.5, idleAmp: 0.12, regen: 0.35, thrusters: 0.5 }),
       shape: { yb: 38, wheels: [205, 792], r: 77, aero: true,
@@ -80,29 +80,9 @@
         win: [[338, 182, 1], [445, 226], [540, 242], [645, 232], [730, 202, 1], [560, 186]] }
     },
     {
-      id: 'screamer', name: 'Ten-Speed Screamer', tag: 'Flat-six · ten short gears', color: '#c6f135',
-      line: 'Flat-six howl · 9,000 rpm · 10 short gears · all done by 120 km/h',
-      specs: { Engine: '3.6 L flat-six (ElectricSound original)', Aspiration: 'Naturally aspirated', Exhaust: 'Straight-through twin pipes, no silencers', Power: '380 hp', Redline: '9,000 rpm', Gearbox: '10-speed close-ratio. Runs out of gears at 120 km/h, so it shifts constantly in town' },
-      drive: { idle: 1000, redline: 9000, gears: [14, 22, 31, 41, 52, 64, 77, 91, 105, 120], shift: 0.06, box: 'dct', acc: 6.5, pw: 150, revUp: 17000, revDown: 9000 },
-      sound: ice(FLAT6, 9000, { pulseMs: 1.3, header: [0.7, 0.32], pipe: [4.6, 0.48], loopHz: 3800, muffle: [1000, 8500], formants: [[460, 3, 0.9], [1250, 4, 0.9], [2900, 4, 0.55]], noise: 0.34, drive: 2.3, jitter: 0.05, intake: 0.45, intakeHz: 760, pops: 0.6 }),
-      shape: { yb: 46, wheels: [195, 785], r: 72,
-        top: [[12, 46], [6, 105], [36, 150], [190, 184], [320, 198], [420, 280], [510, 300], [740, 296], [838, 290, 1], [895, 220], [975, 196], [992, 150], [984, 46]],
-        win: [[336, 203, 1], [426, 270], [512, 287], [735, 283], [812, 214, 1], [600, 204]] }
-    },
-    {
-      id: 'muscle', name: 'Classic V8 Muscle', tag: 'Crossplane V8 · big cam', color: '#22b8f0',
-      line: '6.2 L crossplane V8 · 6-speed manual · true dual exhaust',
-      specs: { Engine: '6.2 L crossplane V8 (378 cu in)', Aspiration: 'Naturally aspirated, lumpy cam', Exhaust: 'True dual 2.5-inch pipes with H-pipe and chambered mufflers', Power: '455 hp', Redline: '6,500 rpm', Gearbox: '6-speed manual' },
-      drive: { idle: 780, redline: 6500, gears: [80, 120, 170, 225, 290, 380], shift: 0.36, box: 'manual', acc: 6.5, pw: 200, revUp: 9000, revDown: 4200 },
-      sound: ice(V8_CROSS_GM, 6500, { pulseMs: 3.4, header: [1.6, 0.35], pipe: [12, 0.5], loopHz: 1700, xmix: 0.1, muffle: [350, 2600], formants: [[95, 2, 1.2], [210, 2.5, 0.9], [480, 2.5, 0.5]], noise: 0.5, drive: 1.8, jitter: 0.14, lope: 0.5, intake: 0.2, intakeHz: 300, pops: 0.3, pan: 0.3 }),
-      shape: { yb: 52, wheels: [188, 768], r: 72,
-        top: [[8, 52], [4, 150, 1], [40, 170], [320, 180], [392, 186], [462, 258], [550, 270], [650, 262], [850, 192], [960, 184], [992, 176, 1], [994, 100], [984, 52]],
-        win: [[406, 190, 1], [468, 246], [552, 256], [645, 248], [760, 200, 1], [600, 190]] }
-    },
-    {
-      id: 'f812', name: 'Ferrari 812 Superfast', tag: 'V12 · naturally aspirated', color: '#e0202c',
-      line: '6.5 L V12 · 8,900 rpm · 7-speed dual-clutch',
-      specs: { Engine: '6.5 L V12, 65°', Aspiration: 'Naturally aspirated', Exhaust: 'Equal-length 6-into-1 headers, quad tailpipes', Power: '789 hp', Redline: '8,900 rpm', Gearbox: '7-speed dual-clutch' },
+      id: 'f812', name: 'Ferrari 812 Superfast', tag: '6.5 L V12', color: '#e0202c',
+      line: '8,900 rpm · 7-speed dual-clutch',
+      specs: { Engine: '6.5 L V12, 65°', Exhaust: 'Equal-length 6-into-1 headers, quad tailpipes', Power: '789 hp', Redline: '8,900 rpm', Gearbox: '7-speed dual-clutch' },
       drive: { idle: 1000, redline: 8900, gears: [92, 140, 185, 232, 280, 325, 370], shift: 0.07, box: 'dct', acc: 9.8, pw: 360, revUp: 16000, revDown: 8500 },
       sound: ice(V12_65, 8900, { pulseMs: 1.4, header: [0.8, 0.3], pipe: [6.5, 0.42], loopHz: 3600, muffle: [900, 8500], formants: [[520, 3, 0.8], [1400, 4, 0.9], [3200, 4, 0.55]], drive: 1.9, jitter: 0.04, intake: 0.45, intakeHz: 800, pops: 0.4 }),
       shape: { yb: 38, wheels: [205, 790], r: 76,
@@ -111,7 +91,7 @@
     },
     {
       id: 'hellcat', name: 'Dodge Hellcat', tag: 'Supercharged V8', color: '#a35cff',
-      line: '6.2 L supercharged V8 · 6,200 rpm · 6-speed manual',
+      line: '6,200 rpm · 6-speed manual',
       specs: { Engine: '6.2 L HEMI V8', Aspiration: '2.4 L twin-screw supercharger', Exhaust: '2.75-inch straight-through duals with active valves', Power: '717 hp', Redline: '6,200 rpm', Gearbox: '6-speed manual' },
       drive: { idle: 800, redline: 6200, gears: [90, 130, 185, 245, 320, 400], shift: 0.34, box: 'manual', acc: 7.2, pw: 265, revUp: 9500, revDown: 4500 },
       sound: ice(V8_HEMI, 6200, { pulseMs: 3.2, header: [1.5, 0.35], pipe: [11, 0.5], loopHz: 1800, xmix: 0.15, muffle: [380, 3000], formants: [[105, 2, 1.2], [240, 2.5, 0.9], [560, 2.5, 0.55]], noise: 0.5, drive: 2.0, jitter: 0.12, lope: 0.35, intake: 0.2, intakeHz: 320, sc: 0.9, pops: 0.45, pan: 0.3 }),
@@ -119,16 +99,6 @@
         top: [[8, 50], [4, 158, 1], [34, 182], [320, 194], [388, 200], [466, 276], [556, 289], [696, 284], [796, 236], [856, 210], [980, 202], [996, 192, 1], [996, 104], [986, 50]],
         win: [[400, 205, 1], [472, 264], [558, 275], [688, 270], [768, 226, 1], [640, 206]],
         extra: [[[900, 204], [994, 206], [996, 218], [904, 213]]] }
-    },
-    {
-      id: 'evhum', name: 'Volt Hum', tag: 'Electric · synth drone', color: '#ff5fd2',
-      line: 'Electric buzz · deep when slow, bright when fast · near-silent regen',
-      specs: { Engine: 'Dual-motor electric (ElectricSound original)', Aspiration: 'Battery electric', Exhaust: 'None. A synthesised motor hum that climbs with speed', Power: '670 hp', Redline: '16,000 rpm motor speed', Gearbox: 'Single-speed' },
-      drive: { idle: 0, redline: 16000, gears: [250], shift: 0, box: 'ev', acc: 9, pw: 300, revUp: 26000, revDown: 20000 },
-      sound: ev(16000, { f0: 60, span: 620, curve: 0.75, harm: [0.8, 0.25, 0.1, 0.03], sub: 0.5, buzz: 0.9, idleAmp: 0.18, regen: 0.08, thrusters: 0 }),
-      shape: { yb: 40, wheels: [190, 800], r: 76, aero: true,
-        top: [[12, 40], [6, 92], [60, 138], [220, 186], [410, 262], [540, 276], [700, 258], [880, 202], [980, 164, 1], [994, 112], [980, 40]],
-        win: [[262, 196, 1], [414, 250], [540, 263], [692, 246], [830, 204, 1], [560, 192]] }
     },
     {
       id: 'urus', name: 'Lamborghini Urus', tag: 'Twin-turbo V8 · SUV', color: '#f7c21a',
@@ -222,6 +192,36 @@
       shape: { yb: 50, wheels: [180, 776], r: 74,
         top: [[10, 50], [4, 130], [36, 178], [250, 200], [346, 208], [446, 286], [540, 299], [680, 292], [800, 246], [852, 224], [972, 216], [995, 206, 1], [996, 112], [986, 50]],
         win: [[360, 213, 1], [452, 275], [540, 286], [674, 280], [770, 238], [790, 214, 1], [580, 212]] }
+    },
+    {
+      id: 'screamer', name: 'Ten-Speed Screamer', tag: 'Flat-six · ten short gears', color: '#c6f135',
+      line: 'Flat-six howl · 9,000 rpm · 10 short gears · all done by 120 km/h',
+      specs: { Engine: '3.6 L flat-six', Exhaust: 'Straight-through twin pipes, no silencers', Power: '380 hp', Redline: '9,000 rpm', Gearbox: '10-speed close-ratio. Runs out of gears at 120 km/h, so it shifts constantly when neighborhood driving' },
+      drive: { idle: 1000, redline: 9000, gears: [14, 22, 31, 41, 52, 64, 77, 91, 105, 120], shift: 0.06, box: 'dct', acc: 6.5, pw: 150, revUp: 17000, revDown: 9000 },
+      sound: ice(FLAT6, 9000, { pulseMs: 1.3, header: [0.7, 0.32], pipe: [4.6, 0.48], loopHz: 3800, muffle: [1000, 8500], formants: [[460, 3, 0.9], [1250, 4, 0.9], [2900, 4, 0.55]], noise: 0.34, drive: 2.3, jitter: 0.05, intake: 0.45, intakeHz: 760, pops: 0.6 }),
+      shape: { yb: 46, wheels: [195, 785], r: 72,
+        top: [[12, 46], [6, 105], [36, 150], [190, 184], [320, 198], [420, 280], [510, 300], [740, 296], [838, 290, 1], [895, 220], [975, 196], [992, 150], [984, 46]],
+        win: [[336, 203, 1], [426, 270], [512, 287], [735, 283], [812, 214, 1], [600, 204]] }
+      },
+      {
+      id: 'muscle', name: 'Classic V8 Muscle', tag: 'Crossplane V8 · big cam', color: '#22b8f0',
+      line: '6,000 rpm · 6-speed manual',
+      specs: { Engine: '6.2 L crossplane V8', Exhaust: 'True dual 2.5-inch pipes with H-pipe and chambered mufflers', Power: '455 hp', Redline: '6,500 rpm', Gearbox: '6-speed manual' },
+      drive: { idle: 780, redline: 6500, gears: [80, 120, 170, 225, 290, 380], shift: 0.36, box: 'manual', acc: 6.5, pw: 200, revUp: 9000, revDown: 4200 },
+      sound: ice(V8_CROSS_GM, 6500, { pulseMs: 3.4, header: [1.6, 0.35], pipe: [12, 0.5], loopHz: 1700, xmix: 0.1, muffle: [350, 2600], formants: [[95, 2, 1.2], [210, 2.5, 0.9], [480, 2.5, 0.5]], noise: 0.5, drive: 1.8, jitter: 0.14, lope: 0.5, intake: 0.2, intakeHz: 300, pops: 0.3, pan: 0.3 }),
+      shape: { yb: 52, wheels: [188, 768], r: 72,
+        top: [[8, 52], [4, 150, 1], [40, 170], [320, 180], [392, 186], [462, 258], [550, 270], [650, 262], [850, 192], [960, 184], [992, 176, 1], [994, 100], [984, 52]],
+        win: [[406, 190, 1], [468, 246], [552, 256], [645, 248], [760, 200, 1], [600, 190]] }
+    },
+    {
+      id: 'evhum', name: 'Volt Hum', tag: 'Electric · synth drone', color: '#ff5fd2',
+      line: 'Electric buzz · deep when slow, bright when fast · near-silent regen',
+      specs: { Engine: 'Dual-motor electric', Exhaust: 'None. A synthesised motor hum that climbs with speed', Power: '670 hp', Redline: '16,000 rpm motor speed', Gearbox: 'Single-speed' },
+      drive: { idle: 0, redline: 16000, gears: [250], shift: 0, box: 'ev', acc: 9, pw: 300, revUp: 26000, revDown: 20000 },
+      sound: ev(16000, { f0: 60, span: 620, curve: 0.75, harm: [0.8, 0.25, 0.1, 0.03], sub: 0.5, buzz: 0.9, idleAmp: 0.18, regen: 0.08, thrusters: 0 }),
+      shape: { yb: 40, wheels: [190, 800], r: 76, aero: true,
+        top: [[12, 40], [6, 92], [60, 138], [220, 186], [410, 262], [540, 276], [700, 258], [880, 202], [980, 164, 1], [994, 112], [980, 40]],
+        win: [[262, 196, 1], [414, 250], [540, 263], [692, 246], [830, 204, 1], [560, 192]] }
     }
   ];
 
