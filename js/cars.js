@@ -70,6 +70,16 @@
         win: [[340, 172, 1], [458, 228], [540, 240], [625, 228], [690, 194, 1], [560, 178]] }
     },
     {
+      id: 'r8', name: 'Audi R8 V10', tag: 'V10', color: '#6f86ff',
+      line: '8,700 rpm · 7-speed dual-clutch',
+      specs: { Engine: '5.2 L V10 FSI', Exhaust: 'Sport exhaust with flaps, twin oval tailpipes', Power: '602 hp', Redline: '8,700 rpm', Gearbox: '7-speed S tronic dual-clutch' },
+      drive: { idle: 1000, redline: 8700, gears: [85, 128, 172, 217, 262, 305, 345], shift: 0.08, box: 'dct', acc: 10.5, pw: 286, revUp: 15000, revDown: 8000 },
+      sound: ice(V10, 8700, { pulseMs: 1.6, header: [0.85, 0.32], pipe: [5, 0.45], loopHz: 3400, muffle: [900, 8000], formants: [[480, 3, 0.9], [1250, 4, 0.9], [3000, 4, 0.5]], drive: 2.2, jitter: 0.05, intake: 0.4, intakeHz: 650, pops: 0.5 }),
+      shape: { yb: 38, wheels: [215, 790], r: 76,
+        top: [[10, 38], [4, 70, 1], [70, 108], [200, 140], [320, 168], [455, 238], [540, 252], [630, 240], [780, 196], [920, 176], [988, 168, 1], [994, 110], [978, 38]],
+        win: [[340, 172, 1], [458, 228], [540, 240], [625, 228], [690, 194, 1], [560, 178]] }
+    },
+    {
       id: 'roadster', name: 'Tesla Roadster', tag: 'Electric · cold-gas thrusters', color: '#ff5a3c',
       line: 'Tri-motor electric · thrusters on hard launches',
       specs: { Engine: 'Three electric motors', Exhaust: 'None. Cold-gas thrusters fire on full throttle', Power: 'Over 1,000 hp (claimed)', Redline: '18,000 rpm motor speed', Gearbox: 'Single-speed' },
