@@ -111,6 +111,18 @@ test('a parked phone without Doppler reads 0 through +/-2 m jitter',
     assert.equal(a, 0, `estimate reached ${(a / MPH).toFixed(1)} mph`);
   });
 
+test('a parked phone that really reports Doppler 0 keeps trusting it through GPS jitter', () => {
+  // Regression test: the "stuck at zero" fallback used to count jitter jumps
+  // over the whole drive instead of in a row, so three stray jumps in five
+  // minutes switched Doppler off for good and the jitter then read as 10+ mph.
+  for (const seed of [1, 2, 3, 4, 5]) {
+    const { filter, samples } = drive(() => 0, 300, { accuracy: 5, jitter: independentJitter(seed, 2) });
+    assert.equal(filter.useDerived, false, `seed ${seed}: stopped trusting Doppler`);
+    const maxEst = Math.max(...samples.map((s) => s.est));
+    assert.equal(maxEst, 0, `seed ${seed}: estimate reached ${(maxEst / MPH).toFixed(1)} mph while parked`);
+  }
+});
+
 test('a browser stuck reporting Doppler speed 0 falls back to position speed', () => {
   const { filter, samples } = drive(() => 15, 12, { doppler: 'zero' });
   assert.equal(filter.useDerived, true);

@@ -90,7 +90,8 @@
 
         var doppler = (typeof c.speed === 'number' && isFinite(c.speed) && c.speed >= 0) ? c.speed : null;
         // some browsers report a constant zero instead of null: trust distance if they disagree
-        if (doppler === 0 && derived !== null && derived > 3) this.zeroStreak++; else if (doppler) this.zeroStreak = 0;
+        // three fixes in a row (any real Doppler reading, including an agreeing 0, resets the count)
+        if (doppler === 0 && derived !== null && derived > 3) this.zeroStreak++; else if (doppler !== null) this.zeroStreak = 0;
         if (this.zeroStreak >= 3) this.useDerived = true;
 
         var z, r;
