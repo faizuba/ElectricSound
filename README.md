@@ -34,5 +34,25 @@ The 3 values were tested 1.2, 0.8, 0.6 to see how far the overshoot would cut.
 
 0.8s Cuts the overshoot by 12-16%, and causes no wobble. 
 
+## Running it locally
+
+```sh
+npm start        # serves the site at http://localhost:4173 (needs Python 3)
+```
+
+GPS drive needs a phone and an https address; Test drive works on any computer.
+
+## Tests
+
+The GPS speed filter lives in `js/gps-filter.js` so it can be tested without a browser or a car.
+`tests/drive-sim.js` "drives" it with simulated once-a-second GPS fixes, and `tests/gps-filter.test.js`
+checks cruising, parked jitter, signal loss and the overshoot results above.
+
+```sh
+npm test         # needs Node 18+, nothing to install
+```
+
+A test marked `# TODO` is a known weakness that is written down but not fixed yet.
+
 
 

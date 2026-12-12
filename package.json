@@ -1,0 +1,9 @@
+{
+  "name": "electricsound",
+  "private": true,
+  "description": "Synthetic engine sound for electric vehicles",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "test": "node --test"
+  }
+}
